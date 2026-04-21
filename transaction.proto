@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package proto;
+
+service TransactionService {
+    rpc GetTransaction(GetTransactionRequest) returns (TransactionResponse);
+}
+
+message GetTransactionRequest {
+    string id = 1;
+}
+
+message TransactionResponse {
+    string id = 1;
+    double amount = 2;
+    string currency = 3;
+    string sender_id = 4;
+    string receiver_id = 5;
+    string status = 6;
+    int64 timestamp = 7;
+}
